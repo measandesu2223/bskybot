@@ -1,0 +1,27 @@
+{
+  "likes_per_run": 50,
+  "mutual_ratio": 0.5,
+  "fill_shortfall_with_non_followers": false,
+
+  "interval_min_seconds": 20,
+  "interval_max_seconds": 90,
+  "start_jitter_minutes": 10,
+  "max_late_hours": 3,
+  "max_run_minutes": 90,
+
+  "tags": ["一次創作", "art", "イラスト", "illustration"],
+  "exclude_tags": ["AIart", "AIイラスト", "AIgenerated", "aiartwork"],
+  "exclude_labels": ["porn", "sexual", "nudity", "graphic-media", "gore", "spam", "!hide", "!warn"],
+  "max_tags_per_post": 15,
+
+  "non_follower_max_age_hours": 24,
+  "mutual_max_age_hours": 48,
+  "mutual_max_per_author": 2,
+  "mutual_max_accounts_to_check": 150,
+
+  "rapid_posts_per_hour": 3,
+  "rapid_posts_per_day": 12,
+
+  "search_pages_per_tag": 3,
+  "max_author_checks": 200
+}
