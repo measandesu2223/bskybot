@@ -1,0 +1,41 @@
+name: bluesky-like
+
+on:
+  schedule:
+    # GitHubの定期実行は数時間遅れることがあるため早めに起動し、bot側で目標時刻まで待つ
+    - cron: "13 4 * * *"   # 朝7時の回
+      timezone: "Asia/Tokyo"
+    - cron: "13 9 * * *"   # 昼12時の回
+      timezone: "Asia/Tokyo"
+    - cron: "13 15 * * *"  # 夕方6時の回
+      timezone: "Asia/Tokyo"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "お試しモード（いいねしないで候補だけ表示）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bluesky-like
+  cancel-in-progress: false
+
+jobs:
+  like:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python bot.py
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          # 手動実行は画面のチェックに従う。定期実行は本番（リポジトリ変数 DRY_RUN を true にするとお試し）
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.dry_run) || vars.DRY_RUN || 'false' }}
+          TARGET_HOUR: ${{ github.event.schedule == '13 4 * * *' && '7' || github.event.schedule == '13 9 * * *' && '12' || github.event.schedule == '13 15 * * *' && '18' || '' }}
